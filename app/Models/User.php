@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -44,5 +45,19 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    /*
+    Relationship with post
+    Assuming a User hasMany post
+    */
+    public function posts():HasMany{
+        return $this->hasMany(Post::class);
+    }
+    /*
+    Relationship with comments
+    Assuming a User hasMany comments
+    */
+    public function comments():HasMany{
+        return $this->hasMany(Comment::class);
     }
 }

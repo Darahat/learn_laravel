@@ -15,11 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('description');
-            $table->foreignId('user_id')->constrained;
-            $table->foreignId('comment_id')->constrained;
-            $table->foreignId('tag_id')->constrained;
-            $table->comments();
-            $table->tags();
+            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();;
             $table->timestamps();
         });
     }

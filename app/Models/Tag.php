@@ -4,9 +4,22 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Tag extends Model
 {
     /** @use HasFactory<\Database\Factories\TagFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'tag_text'
+    ];
+/*
+    Relationship with post
+    Assuming a tag belongs to many post
+    */
+    public function posts():BelongsToMany{
+        return $this->belongsToMany(Post::class);
+    }
+
 }
