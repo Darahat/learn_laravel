@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Services\PostServices;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
 
@@ -11,9 +12,9 @@ class PostController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(PostServices $service)
     {
-        //
+        return $service->getAllPostsWithRelations();
     }
 
     /**
@@ -21,15 +22,16 @@ class PostController extends Controller
      */
     public function create()
     {
-        //
+
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StorePostRequest $request)
+    public function store(StorePostRequest $request, PostServices $service)
     {
-        //
+        $post = $service->create($request->validated());
+        return response()->json($post);
     }
 
     /**
@@ -63,4 +65,6 @@ class PostController extends Controller
     {
         //
     }
+
+
 }
